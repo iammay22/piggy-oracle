@@ -24,12 +24,12 @@
 <style>
 /* Layout: airy pink hero (mascot + headline + sparkles), then a bento of five room-colored cards, each with its themed pig */
 :root{--bg:#fbf3f2;--surface:#ffffff;--surface-2:#f4ece9;--ink:#2a2220;--ink-soft:#6f6460;--line:rgba(42,34,32,.11);--accent:#c24f72;--potato:#e0698a;--glow:rgba(255,190,207,.55);--glow2:rgba(214,200,255,.35);--halo:#ffe1e8;--glass:rgba(255,255,255,.7);--shadow:rgba(80,40,50,.22);--star:#f2b7c6;--star2:#f4cf7a;
-  --row:#efebe3;--r-tarot:#ece5f7;--k-tarot:#5d4b9e;--r-iching:#f5ecda;--k-iching:#a8322a;--r-leno:#f6e3df;--k-leno:#b5566e;--r-qian:#f9e5d4;--k-qian:#b3261e;--r-num:#e0ebf8;--k-num:#3d6aa3;
+  --row:#efebe3;--r-tarot:#ece5f7;--k-tarot:#5d4b9e;--r-iching:#f5ecda;--k-iching:#a8322a;--r-leno:#f6e3df;--k-leno:#b5566e;--r-qian:#f9e5d4;--k-qian:#b3261e;--r-num:#e0ebf8;--k-num:#3d6aa3;--r-qz:#e4ddd2;--k-qz:#3a2e24;
   color-scheme:light;--round:"GenSenRounded","PingFang TC","Microsoft JhengHei",sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1918;--surface:#272321;--surface-2:#2f2a28;--ink:#efe8e2;--ink-soft:#aba29b;--line:rgba(239,232,226,.12);--accent:#f394b0;--potato:#f7a6bd;--glow:rgba(240,120,155,.18);--glow2:rgba(150,130,230,.14);--halo:rgba(243,148,176,.16);--glass:#272321;--shadow:rgba(0,0,0,.5);--star:#9b5b6c;--star2:#a88a45;
-  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;color-scheme:dark}}
+  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;--r-qz:#1d1814;--k-qz:#e6c79c;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1c1918;--surface:#272321;--surface-2:#2f2a28;--ink:#efe8e2;--ink-soft:#aba29b;--line:rgba(239,232,226,.12);--accent:#f394b0;--potato:#f7a6bd;--glow:rgba(240,120,155,.18);--glow2:rgba(150,130,230,.14);--halo:rgba(243,148,176,.16);--glass:#272321;--shadow:rgba(0,0,0,.5);--star:#9b5b6c;--star2:#a88a45;
-  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;color-scheme:dark}
+  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;--r-qz:#1d1814;--k-qz:#e6c79c;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--ink)}
 body{font-family:var(--round);-webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -80,6 +80,7 @@ h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;heig
 .opt[href="lenormand.html"]{--r:var(--r-leno);--k:var(--k-leno)}
 .opt[href="qian.html"]{--r:var(--r-qian);--k:var(--k-qian)}
 .opt[href="numerology.html"]{--r:var(--r-num);--k:var(--k-num)}
+.opt[data-t="qiazhi"]{--r:var(--r-qz);--k:var(--k-qz)}
 .opt.more{grid-template-columns:48px 1fr;background:transparent;border:1.5px dashed var(--star);box-shadow:none;cursor:default}
 .opt.more:active{transform:none}.opt.more:hover{box-shadow:none}
 .opt.more .ic{background:var(--surface-2);color:var(--accent);font-size:20px}
@@ -115,7 +116,7 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
     <svg class="spark" style="left:8%;top:70px;--s:22px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="right:10%;top:52px;--s:16px;--d:.8s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark" style="right:4%;top:150px;--s:12px;--d:1.6s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="left:3%;top:180px;--s:12px;--d:2.2s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark" style="left:22%;top:20px;--s:10px;--d:1.1s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="right:24%;top:12px;--s:9px;--d:2.6s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg>
     <button class="poke" id="poke" type="button" aria-label="戳一下小豬，聽牠說一句話"><span class="bubble" id="bubble" hidden></span><img class="mascot" id="pigimg" src="img/pig-wizard.webp" width="400" height="399" alt="may22 畫的粉紅小豬巫師"></button>
     <p class="hint">戳戳看小豬</p>
-    <div class="eyebrow">塔羅 · 易經 · 雷諾曼 · 求籤 · 靈數</div>
+    <div class="eyebrow">塔羅 · 易經 · 雷諾曼 · 求籤 · 靈數 · 小六壬</div>
     <h1>有煩惱？<br>問問<em>小豬</em></h1>
     <p class="lede">把問題交給小豬，<br>挑一種方式，一起算算看。</p>
   </header>
@@ -127,6 +128,7 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
     <a class="opt" href="lenormand.html"><span class="ic">雷</span><span class="t"><b>雷諾曼</b><span class="d">三張牌連成一句話，問最近會發生什麼</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="opt" href="qian.html"><span class="ic">籤</span><span class="t"><b>擲筊求籤</b><span class="d">六十甲子籤，或專問感情的月老籤</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="opt" href="numerology.html"><span class="ic">數</span><span class="t"><b>生命靈數</b><span class="d">輸入生日看你是幾號人，還能和朋友配對</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="opt" href="https://iammay22.github.io/pinch-of-fate/?utm_source=piggy-oracle" target="_blank" rel="noopener" data-t="qiazhi"><span class="ic">掐</span><span class="t"><b>掐指一算</b><span class="d">想著一件事，按住起課，看拇指停在六宮的哪一格</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
     <div class="opt more" aria-disabled="true"><span class="ic">＋</span><span class="t"><b>更多測驗<em class="soon">準備中</em></b><span class="d">小豬正在準備新玩法，過幾天再來看看～</span></span></div>
   </nav>
 
@@ -141,6 +143,7 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
       <li><b>雷諾曼</b>想知道接下來具體會發生什麼事，越日常的問題越準。</li>
       <li><b>求籤</b>想要一句明確的指引，像去廟裡問神明一樣，用一支籤詩回答你。</li>
       <li><b>生命靈數</b>不用問問題，輸入生日就能看自己的個性和今年的主題，也能和朋友、另一半配對。</li>
+      <li><b>掐指一算</b>想快速問一件小事，心裡想著它，按住起課，從六種結果裡得到一個答案。</li>
     </ul>
   </details>
 
@@ -158,9 +161,9 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
 
 <script>
 function dgT(p){try{window.dgTrack&&window.dgTrack(p)}catch(e){}}
-document.querySelectorAll('a.opt').forEach(function(a){a.addEventListener('click',function(){dgT('index/go/'+a.getAttribute('href').replace('.html',''))})});
+document.querySelectorAll('a.opt').forEach(function(a){a.addEventListener('click',function(){dgT('index/go/'+(a.getAttribute('data-t')||a.getAttribute('href').replace('.html','')))})});
 document.getElementById('pick').addEventListener('click',function(){
-  var p=['tarot.html','iching.html','lenormand.html','qian.html','numerology.html'];
+  var p=['tarot.html','iching.html','lenormand.html','qian.html','numerology.html','https://iammay22.github.io/pinch-of-fate/'];
   var a=new Uint32Array(1);crypto.getRandomValues(a);
   document.getElementById('pickT').textContent='小豬想了一下……';
   var to=p[a[0]%p.length];dgT('index/go/random');document.getElementById('pigimg').src='img/pig-think.webp';var bb=document.getElementById('bubble');bb.textContent='嗯……讓我想想……';bb.hidden=false;
