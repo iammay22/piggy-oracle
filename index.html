@@ -169,7 +169,7 @@ footer p{margin:0}footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4p
 <script>
 /* ===== 場景設定：換場景圖時，用 _build/場景標位置工具.html 產生這一段整段貼上 ===== */
 var SCENE={w:1438,h:2576,
-  keeper:[23,36,34,22.5],
+  keeper:[21,28.5,46,30],
   box:{tarot:[48.5,60,38,8.5],iching:[4.5,62,37,11.5],lenormand:[72.5,40.5,26,18.5],qian:[3.5,18.2,31.5,17.5],numerology:[73.5,21.8,22.5,12.8],qiazhi:[71.5,68.3,27,28.8],more:[41,23,25.5,32]}};
 /* ===== 場景設定結束 ===== */
 /* 每樣東西的介紹（位置在上面的 SCENE.box） */
@@ -255,6 +255,17 @@ $('tourBtn').addEventListener('click',function(){if(!touring)tour()});
 var PIGS=[['hug','先抱一下，再說說你的煩惱。'],['happy','今天也要開開心心的！'],['love','不管結果怎樣，我都站在你這邊。'],['great','你已經很棒了，真的。'],['what','在幹嘛？是不是又在想那件事？'],['miss','想你了，所以你來了。'],['kiss','親一個，壞運氣飛走。'],['cuddle','貼貼，煩惱分我一半。'],['crawl','匍匐前進也是前進喔。'],['hmph','哼！誰讓你不開心的？'],['tired','累了就休息，答案不會跑掉。'],['fierce','你兇我……好啦，我幫你算就是了。'],['cheer','加油！你比你想的還要厲害。'],['pat','乖～辛苦了，摸摸頭。'],['uh','ㄜ……這個問題有點難，換個問法試試？'],['no','不要再熬夜想這件事了啦。']];
 var last=-1,kt;
 function setKeeper(n){$('keeperImg').src='img/keeper/pig-'+n+'.webp'}
+/* 店長只在小豬身上有顏色的地方算戳到，透明的地方讓點擊穿過去 */
+var pk=$('poke'),pkImg=$('keeperImg'),pkCv=document.createElement('canvas'),pkCtx=pkCv.getContext('2d',{willReadFrequently:true}),pkOk=false;
+pk.style.pointerEvents='none';
+function pkMap(){try{pkCv.width=pkImg.naturalWidth;pkCv.height=pkImg.naturalHeight;pkCtx.clearRect(0,0,pkCv.width,pkCv.height);pkCtx.drawImage(pkImg,0,0);pkOk=true}catch(e){pkOk=false}}
+pkImg.addEventListener('load',pkMap);if(pkImg.complete)pkMap();
+function onPig(x,y){var r=pkImg.getBoundingClientRect(),box=pk.getBoundingClientRect();
+  if(x<box.left||x>box.right||y<box.top||y>box.bottom||x<r.left||x>r.right||y<r.top||y>r.bottom)return false;
+  if(!pkOk)return true;var px=Math.floor((x-r.left)/r.width*pkCv.width),py=Math.floor((y-r.top)/r.height*pkCv.height);
+  try{return pkCtx.getImageData(px,py,1,1).data[3]>40}catch(e){return true}}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.talk,.bar,.sheet'))return;
+  if(onPig(e.clientX,e.clientY)){e.preventDefault();e.stopPropagation();pk.click()}},true);
 $('poke').addEventListener('click',function(){
   if(touring)return;var i;do{i=Math.floor(Math.random()*PIGS.length)}while(i===last);last=i;
   setKeeper(PIGS[i][0]);this.classList.remove('jump');void this.offsetWidth;this.classList.add('jump');
