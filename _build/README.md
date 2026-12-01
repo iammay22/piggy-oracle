@@ -20,7 +20,7 @@ python3 build.py https://iammay22.github.io/piggy-oracle "https://script.google.
 
 ## 檔案
 - `src-tarot.html`、`src-iching.html`、`src-leno.html`：may22 原本的三個占卜（不要直接改，build 會注入共用樣式）
-- `hub.html`：首頁；`qian-body.html`：擲筊求籤；`numerology-body.html`：生命靈數（頁面自帶圖卡和分享程式，build 只加導覽列、寶寶藍房間配色和頁尾）
+- `hub.html`：首頁（店內場景：背景圖 `img/shop-scene.webp`、店長小豬貼圖在 `img/keeper/`，每樣東西的位置在程式開頭的「場景設定」；換場景圖用 `場景標位置工具.html`）；`qian-body.html`：擲筊求籤；`numerology-body.html`：生命靈數（頁面自帶圖卡和分享程式，build 只加導覽列、寶寶藍房間配色和頁尾）
 - `sound.js`：背景音樂和音效（右下角聲音按鈕），素材在網站根目錄 `audio/`，來源和授權見 `audio/CREDITS.txt`
 - `ext-*.js`：加強解讀、圖鑑、紀錄、圖卡等共用功能
 - `ext-poster.js`：分享圖卡的共用版面（漸層背景、拱門、星星、半透明解讀框、字多自動縮小），塔羅、易經、雷諾曼、求籤由 build 接在 ext-card.js 後面；生命靈數在 `numerology-body.html` 的 `/*POSTER_JS*/` 位置注入。各頁的圖卡：`tarotFull`、`ichingFull`、`lenoFull`、`qFullCard`、`numSoloFull`／`numGridFull`／`numPairFull`

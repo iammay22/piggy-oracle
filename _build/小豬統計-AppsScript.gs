@@ -44,6 +44,9 @@ const EVENTS = [
   ['topic', '切換方面'],
   ['go', '首頁點選'],
   ['poke', '戳小豬'],
+  ['look', '首頁看了物品'],
+  ['tour', '店長導覽'],
+  ['list', '開清單'],
 ];
 
 // 內容欄的英文代號換成中文
@@ -53,6 +56,7 @@ const DETAILS = {
   general: '整體', love: '感情', work: '工作', money: '財運',
   friend: '友情', family: '家人',
   tarot: '塔羅', iching: '易經', lenormand: '雷諾曼', qian: '求籤', random: '讓小豬選', numerology: '生命靈數',
+  qiazhi: '掐指一算', more: '更多測驗', start: '開始', done: '看完', skip: '跳過',
 };
 
 function zhName(list, key) {

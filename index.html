@@ -3,7 +3,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f8f1f0">
+<meta name="theme-color" content="#231a35">
 <meta name="description" content="有煩惱？問問小豬。免費線上塔羅、易經起卦、雷諾曼占卜，挑一種方式把問題交給牠。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -19,81 +19,89 @@
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="theme.css">
+<link rel="preload" as="image" href="img/shop-scene.webp">
 <script src="stats.js"></script>
 <script src="sound.js" defer></script>
 <style>
-/* Layout: airy pink hero (mascot + headline + sparkles), then a bento of five room-colored cards, each with its themed pig */
-:root{--bg:#fbf3f2;--surface:#ffffff;--surface-2:#f4ece9;--ink:#2a2220;--ink-soft:#6f6460;--line:rgba(42,34,32,.11);--accent:#c24f72;--potato:#e0698a;--glow:rgba(255,190,207,.55);--glow2:rgba(214,200,255,.35);--halo:#ffe1e8;--glass:rgba(255,255,255,.7);--shadow:rgba(80,40,50,.22);--star:#f2b7c6;--star2:#f4cf7a;
-  --row:#efebe3;--r-tarot:#ece5f7;--k-tarot:#5d4b9e;--r-iching:#f5ecda;--k-iching:#a8322a;--r-leno:#f6e3df;--k-leno:#b5566e;--r-qian:#f9e5d4;--k-qian:#b3261e;--r-num:#e0ebf8;--k-num:#3d6aa3;--r-qz:#e4ddd2;--k-qz:#3a2e24;
-  color-scheme:light;--round:"GenSenRounded","PingFang TC","Microsoft JhengHei",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1918;--surface:#272321;--surface-2:#2f2a28;--ink:#efe8e2;--ink-soft:#aba29b;--line:rgba(239,232,226,.12);--accent:#f394b0;--potato:#f7a6bd;--glow:rgba(240,120,155,.18);--glow2:rgba(150,130,230,.14);--halo:rgba(243,148,176,.16);--glass:#272321;--shadow:rgba(0,0,0,.5);--star:#9b5b6c;--star2:#a88a45;
-  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;--r-qz:#1d1814;--k-qz:#e6c79c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1918;--surface:#272321;--surface-2:#2f2a28;--ink:#efe8e2;--ink-soft:#aba29b;--line:rgba(239,232,226,.12);--accent:#f394b0;--potato:#f7a6bd;--glow:rgba(240,120,155,.18);--glow2:rgba(150,130,230,.14);--halo:rgba(243,148,176,.16);--glass:#272321;--shadow:rgba(0,0,0,.5);--star:#9b5b6c;--star2:#a88a45;
-  --row:#2e2a27;--r-tarot:#2b2638;--k-tarot:#c5b6f2;--r-iching:#302a20;--k-iching:#eaa79d;--r-leno:#33262a;--k-leno:#f2a7b8;--r-qian:#33251f;--k-qian:#f3a08f;--r-num:#1f2a37;--k-num:#a3c5ef;--r-qz:#1d1814;--k-qz:#e6c79c;color-scheme:dark}
+/* 首頁（2026/12 改版）：一張直的店內場景圖，上面疊看不見的可點區域、店長小豬和對話框；場景下面是說明和頁尾 */
+:root{color-scheme:dark;--round:"GenSenRounded","PingFang TC","Microsoft JhengHei",sans-serif;
+  --bg:#231a35;--ink:#f6eee6;--ink-soft:#c9bccf;--paper:#fff7ee;--paper-ink:#3a2a2a;--stroke:#3b2a26;
+  --gold:#f3c56b;--accent:#f394b0;--glass:rgba(40,30,58,.72);--line:rgba(255,240,230,.16)}
 *{box-sizing:border-box}
-html,body{background:var(--bg);color:var(--ink)}
-body{font-family:var(--round);-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  background:radial-gradient(60% 420px at 50% 0,var(--glow),transparent 70%),radial-gradient(40% 320px at 90% 8%,var(--glow2),transparent 70%),var(--bg);background-repeat:no-repeat}
-.wrap{position:relative;max-width:600px;margin:0 auto;padding-block:28px 40px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
-/* hero */
-.hero{position:relative;text-align:center;padding:64px 4px 6px}
-.spark{position:absolute;width:var(--s,18px);height:var(--s,18px);color:var(--star);pointer-events:none}
-.spark.g{color:var(--star2)}
-@media (prefers-reduced-motion:no-preference){.spark{animation:tw 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.6) rotate(20deg);opacity:.45}}}
-.poke{position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;width:190px;min-height:170px}
-.poke::before{content:"";position:absolute;left:50%;bottom:4px;width:176px;height:176px;transform:translateX(-50%);border-radius:50%;background:var(--halo);z-index:-1}
-.poke:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:24px}
-.mascot{width:168px;height:auto;display:block;margin:0 auto}
-.bubble{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);width:max-content;max-width:min(280px,80vw);z-index:2;
-  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.55;box-shadow:0 12px 30px -16px var(--shadow);text-wrap:balance}
-.bubble::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translate(-50%,-6px) rotate(45deg)}
-.hint{display:inline-block;font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
-.poke.jump .mascot{animation:hop .45s ease}
-@keyframes hop{30%{transform:translateY(-12px) rotate(-3deg)}60%{transform:translateY(0)}}
-@media (prefers-reduced-motion:no-preference){.poke:not(.jump) .mascot{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{0%,86%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}}
-.eyebrow{font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--accent);margin:18px 0 0}
-h1{font-weight:700;font-size:clamp(34px,9vw,46px);line-height:1.25;margin:8px 0 10px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--potato);position:relative;white-space:nowrap}
-h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.3em;background:var(--halo);border-radius:999px;z-index:-1}
-.lede{font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0 auto;max-width:30em}
-/* choices */
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 4px -6px}
-.sec h2{font-size:17px;margin:0}
-.sec span{font-size:13px;color:var(--ink-soft)}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{--r:var(--surface-2);--k:var(--accent);display:grid;grid-template-columns:48px 1fr 18px;gap:14px;align-items:center;text-decoration:none;color:var(--ink);
-  background:var(--row);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 24px -20px var(--shadow);transition:transform .1s ease,box-shadow .15s ease}
-.opt:hover{box-shadow:0 16px 28px -20px var(--shadow)}
-.opt:active{transform:scale(.99)}
-.opt:focus-visible,.pick:focus-visible,summary:focus-visible,.share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.opt .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--r);color:var(--k)}
-.opt .t{min-width:0}
-.opt b{display:block;font-size:17.5px;font-weight:700;color:var(--ink)}
-.opt .d{display:block;font-size:14px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
-.opt svg{width:18px;height:18px;color:var(--ink-soft)}
-.tag,.soon{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.tag{color:var(--accent);border:1px solid currentColor}
-.soon{color:var(--potato);border:1px solid currentColor}
-.opt[href="tarot.html"]{--r:var(--r-tarot);--k:var(--k-tarot)}
-.opt[href="iching.html"]{--r:var(--r-iching);--k:var(--k-iching)}
-.opt[href="lenormand.html"]{--r:var(--r-leno);--k:var(--k-leno)}
-.opt[href="qian.html"]{--r:var(--r-qian);--k:var(--k-qian)}
-.opt[href="numerology.html"]{--r:var(--r-num);--k:var(--k-num)}
-.opt[data-t="qiazhi"]{--r:var(--r-qz);--k:var(--k-qz)}
-.opt.more{grid-template-columns:48px 1fr;background:transparent;border:1.5px dashed var(--star);box-shadow:none;cursor:default}
-.opt.more:active{transform:none}.opt.more:hover{box-shadow:none}
-.opt.more .ic{background:var(--surface-2);color:var(--accent);font-size:20px}
-.opt.more b{color:var(--ink)}
-/* random pick */
-.pick{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;color:var(--ink);cursor:pointer;
-  background:var(--glass);border:1.5px dashed var(--star);border-radius:22px;padding:10px 18px 10px 12px;transition:transform .1s ease}
-.pick:active{transform:scale(.99)}
-.pick img{width:54px;height:auto;flex:none}
-.pick b{display:block;font-size:16.5px}
-.pick span{display:block;font-size:13.5px;color:var(--ink-soft)}
-.pick svg{margin-left:auto;width:20px;height:20px;color:var(--accent);flex:none}
-.meta{text-align:center;font-size:13.5px;color:var(--ink-soft);margin:-4px 0 0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--round);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* 場景兩側和下方：同一張圖放大模糊當底 */
+body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(img/shop-scene-sm.webp) center/cover;filter:blur(28px) brightness(.45) saturate(1.1)}
+img{max-width:100%}[hidden]{display:none!important}
+button{font:inherit}
+
+/* 舞台：寬度不超過畫面，也不超過「畫面高度 × 圖片比例」，電腦上整張場景剛好放得下 */
+.stage{--ar:.55823;position:relative;margin:0 auto;width:min(100vw,calc(100svh * var(--ar)),620px);aspect-ratio:var(--ar);overflow:hidden;
+  container-type:inline-size;user-select:none;-webkit-user-select:none;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* 上方小工具列 */
+.bar{position:absolute;left:3%;right:3%;top:2%;z-index:8;display:flex;align-items:center;gap:2cqw}
+.brand{display:flex;align-items:center;gap:1.6cqw;margin-right:auto;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:1cqw 3.2cqw 1cqw 1cqw;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.brand img{width:7.4cqw;height:auto}
+.brand b{font-size:clamp(13px,4cqw,20px);letter-spacing:.06em}
+.brand small{display:block;font-size:clamp(10px,2.7cqw,13px);color:var(--gold);letter-spacing:.2em;font-weight:700}
+.tool{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:1.4cqw 3cqw;font-size:clamp(12px,3.3cqw,15px);cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tool:focus-visible,.hot:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 可點的區域：平常看不見，只有一顆小星星在閃 */
+.hot{position:absolute;z-index:2;display:block;padding:0;border:0;background:none;font:inherit;border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.hot::after{content:"✦";position:absolute;left:50%;top:-1.5cqw;transform:translateX(-50%);font-size:4.2cqw;line-height:1;color:var(--gold);text-shadow:0 0 8px rgba(255,210,120,.9);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.hot::after{animation:tw 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes tw{0%,100%{opacity:.95;transform:translateX(-50%) scale(1)}50%{opacity:.25;transform:translateX(-50%) scale(.6)}}}
+.hot:hover,.hot.on{box-shadow:0 0 0 2px rgba(255,214,130,.9),0 0 26px 6px rgba(255,200,110,.45),inset 0 0 30px rgba(255,220,150,.25)}
+.hot.on::after{display:none}
+/* 被選到時，物品上方的名字小牌 */
+.tagname{position:absolute;z-index:7;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none;
+  background:var(--paper);color:var(--paper-ink);border:2px solid var(--stroke);border-radius:999px;padding:.6cqw 3cqw .8cqw;font-weight:700;font-size:clamp(13px,3.8cqw,18px);
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.tagname::after{content:"";position:absolute;left:50%;top:100%;width:9px;height:9px;background:var(--paper);border-right:2px solid var(--stroke);border-bottom:2px solid var(--stroke);transform:translate(-50%,-5px) rotate(45deg)}
+
+/* 店長小豬：站在桌子後面，下半身被桌緣切掉 */
+.keeper{position:absolute;z-index:3;overflow:hidden;padding:0;border:0;background:none;cursor:pointer}
+.keeper img{position:absolute;left:0;bottom:-12%;width:100%;height:auto;transition:transform .2s ease}
+@media (prefers-reduced-motion:no-preference){.keeper img{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes bob{0%,85%,100%{transform:none}90%{transform:rotate(-3deg)}95%{transform:rotate(2deg)}}}
+.keeper.jump img{animation:hop .45s ease}
+@keyframes hop{30%{transform:translateY(-8%)}}
+
+/* 導覽時的聚光燈 */
+.spot{position:absolute;z-index:5;border-radius:22px;pointer-events:none;box-shadow:0 0 0 200vmax rgba(14,8,26,.66),0 0 0 3px rgba(255,214,130,.9),0 0 30px 8px rgba(255,200,110,.5);
+  transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
+.touring .keeper{z-index:6}
+
+/* 對話框（右下角留給手掌模型） */
+.talk{position:absolute;z-index:7;left:3%;right:29%;bottom:2.2%;background:var(--paper);color:var(--paper-ink);border:2.5px solid var(--stroke);border-radius:18px;
+  padding:2.6cqw 3.4cqw 3cqw;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.talk .who{display:flex;align-items:center;gap:1.6cqw;font-weight:700;font-size:clamp(12px,3.3cqw,15px);color:#a8456a;margin-bottom:1.2cqw}
+.talk .who img{width:6.6cqw;height:auto}
+.talk .step{margin-left:auto;color:#9a8a8a;font-weight:400;font-size:clamp(11px,3cqw,13px)}
+.talk p{margin:0;font-size:clamp(13px,3.8cqw,17px);line-height:1.6;text-wrap:pretty;min-height:3.2em}
+.acts{display:flex;flex-wrap:wrap;gap:1.8cqw;margin-top:2.2cqw}
+.btn{border:2px solid var(--stroke);border-radius:999px;padding:1cqw 3.6cqw 1.3cqw;font-size:clamp(12.5px,3.5cqw,15.5px);font-weight:700;cursor:pointer;text-decoration:none;
+  background:#fff;color:var(--paper-ink);line-height:1.3;display:inline-block}
+.btn.main{background:#f3c56b}
+.btn.ghost{border-color:transparent;background:none;color:#8a7a7a;font-weight:400;padding-inline:1.6cqw}
+
+/* 清單模式 */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,6,20,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{width:min(100%,520px);max-height:86svh;overflow:auto;background:var(--paper);color:var(--paper-ink);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 4px 10px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.sheet h2 button{border:0;background:none;font-size:22px;color:#8a7a7a;cursor:pointer;padding:0 6px}
+.row{display:grid;grid-template-columns:1fr 16px;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid rgba(58,42,42,.12);text-decoration:none;color:inherit}
+.row b{display:block;font-size:16px}.row span{display:block;font-size:13.5px;color:#7a6a6a;line-height:1.5}
+.row.dis{opacity:.55}
+
+/* 場景下面 */
+.below{max-width:600px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 40px;display:flex;flex-direction:column;gap:16px}
+.meta{text-align:center;font-size:13.5px;color:var(--ink-soft);margin:0}
 details{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px 20px}
 summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
@@ -102,39 +110,38 @@ details[open] summary::after{content:"−"}
 .guide{margin:10px 0 0;padding:0;list-style:none}
 .guide li{padding:10px 0;font-size:15px;line-height:1.7;color:var(--ink-soft)}
 .guide li+li{border-top:1px solid var(--line)}
-.guide b{display:block;color:var(--accent);font-size:13.5px;letter-spacing:.06em}
+.guide b{display:block;color:var(--gold);font-size:13.5px;letter-spacing:.06em}
 .about p{margin:10px 0 0;font-size:15px;line-height:1.75;color:var(--ink-soft)}
-.share{font:inherit;font-weight:700;font-size:14.5px;color:var(--accent);background:none;border:0;padding:6px 4px;cursor:pointer;border-radius:8px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;font-size:14px;white-space:nowrap}
-footer{text-align:center;font-size:14px;color:var(--ink-soft);line-height:1.8;margin-top:6px}
-footer p{margin:0}
-footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
+.share{font-weight:700;font-size:14.5px;color:var(--accent);background:none;border:0;padding:6px 4px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--paper);color:var(--paper-ink);padding:8px 18px;border-radius:999px;font-size:14px;white-space:nowrap}
+footer{text-align:center;font-size:14px;color:var(--ink-soft);line-height:1.8}
+footer p{margin:0}footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
 </style>
+<main class="stage" id="stage">
+  <img class="scene" src="img/shop-scene.webp" width="1438" height="2576" alt="問問小豬的占卜小舖店內：神龕上的籤筒、牆上的九宮格燈、布簾小門、水晶球、桌上的塔羅牌和八卦銅錢、手掌模型">
 
-<div class="wrap">
-  <header class="hero">
-    <svg class="spark" style="left:8%;top:70px;--s:22px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="right:10%;top:52px;--s:16px;--d:.8s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark" style="right:4%;top:150px;--s:12px;--d:1.6s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="left:3%;top:180px;--s:12px;--d:2.2s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark" style="left:22%;top:20px;--s:10px;--d:1.1s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg><svg class="spark g" style="right:24%;top:12px;--s:9px;--d:2.6s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12 7.2-1.4 11.1-5.4 12-12z"/></svg>
-    <button class="poke" id="poke" type="button" aria-label="戳一下小豬，聽牠說一句話"><span class="bubble" id="bubble" hidden></span><img class="mascot" id="pigimg" src="img/pig-wizard.webp" width="400" height="399" alt="may22 畫的粉紅小豬巫師"></button>
-    <p class="hint">戳戳看小豬</p>
-    <div class="eyebrow">塔羅 · 易經 · 雷諾曼 · 求籤 · 靈數 · 小六壬</div>
-    <h1>有煩惱？<br>問問<em>小豬</em></h1>
-    <p class="lede">把問題交給小豬，<br>挑一種方式，一起算算看。</p>
-  </header>
+  <div class="bar">
+    <div class="brand"><img src="img/keeper/pig-face.png" alt=""><span><b>問問小豬</b><small>占卜小舖</small></span></div>
+    <button class="tool" id="tourBtn" type="button">店長導覽</button>
+    <button class="tool" id="listBtn" type="button">清單</button>
+  </div>
 
-  <div class="sec"><h2>選一種方式</h2><span>都是免費的</span></div>
-  <nav class="opts" aria-label="選擇占卜方式">
-    <a class="opt" href="tarot.html"><span class="ic">塔</span><span class="t"><b>塔羅牌<em class="tag">最多人玩</em></b><span class="d">78 張牌親手抽，看心情、關係和兩個選項</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="opt" href="iching.html"><span class="ic">易</span><span class="t"><b>易經起卦</b><span class="d">擲銅錢或用名字起卦，問時機和方向</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="opt" href="lenormand.html"><span class="ic">雷</span><span class="t"><b>雷諾曼</b><span class="d">三張牌連成一句話，問最近會發生什麼</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="opt" href="qian.html"><span class="ic">籤</span><span class="t"><b>擲筊求籤</b><span class="d">六十甲子籤，或專問感情的月老籤</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="opt" href="numerology.html"><span class="ic">數</span><span class="t"><b>生命靈數</b><span class="d">輸入生日看你是幾號人，還能和朋友配對</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="opt" href="https://iammay22.github.io/pinch-of-fate/?utm_source=piggy-oracle" target="_blank" rel="noopener" data-t="qiazhi"><span class="ic">掐</span><span class="t"><b>掐指一算</b><span class="d">想著一件事，按住起課，看拇指停在六宮的哪一格</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-    <div class="opt more" aria-disabled="true"><span class="ic">＋</span><span class="t"><b>更多測驗<em class="soon">準備中</em></b><span class="d">小豬正在準備新玩法，過幾天再來看看～</span></span></div>
-  </nav>
+  <nav id="hots" aria-label="店裡可以點的東西"></nav>
 
-  <button class="pick" id="pick" type="button"><img src="img/pig-think.webp" width="400" height="548" alt=""><span><b id="pickT">讓小豬幫我選一個</b><span>不知道玩哪個？交給小豬決定</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="keeper" id="poke" type="button" aria-label="戳一下店長小豬"><img id="keeperImg" src="img/keeper/pig-wizard.webp" width="367" height="367" alt="店長小豬"></button>
+
+  <div class="spot" id="spot" hidden></div>
+  <div class="tagname" id="tagname" hidden></div>
+
+  <section class="talk" aria-live="polite">
+    <div class="who"><img src="img/keeper/pig-face.png" alt="">小豬店長<span class="step" id="step"></span></div>
+    <p id="say"></p>
+    <div class="acts" id="acts"></div>
+  </section>
+</main>
+
+<div class="below">
   <p class="meta">免費 · 不用註冊 · 紀錄只存在你的手機</p>
-
   <details>
     <summary>不知道選哪個？</summary>
     <ul class="guide">
@@ -146,12 +153,10 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
       <li><b>掐指一算</b>想快速問一件小事，心裡想著它，按住起課，從六種結果裡得到一個答案。</li>
     </ul>
   </details>
-
   <details class="about">
     <summary>小豬是誰？</summary>
     <p>牠是 may22 畫的 LINE 貼圖角色，一隻粉紅色的小豬。最喜歡抱抱和貼貼，偶爾會哼一聲、喊好累，但只要你有煩惱，牠一定會陪你一起想。</p>
   </details>
-
   <footer>
     <p>結果參考就好，決定權在你手上。</p>
     <button class="share" id="shareSite" type="button">把小豬分享給朋友</button>
@@ -159,30 +164,124 @@ footer .by{font-size:12.5px;letter-spacing:.08em;margin-top:4px}
   </footer>
 </div>
 
+<div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-label="占卜清單"><h2>店裡有這些<button type="button" id="sheetX" aria-label="關閉">×</button></h2><div id="rows"></div></div></div>
+
 <script>
+/* ===== 場景設定：換場景圖時，用 _build/場景標位置工具.html 產生這一段整段貼上 ===== */
+var SCENE={w:1438,h:2576,
+  keeper:[23,36,34,22.5],
+  box:{tarot:[48.5,60,38,8.5],iching:[4.5,62,37,11.5],lenormand:[72.5,40.5,26,18.5],qian:[3.5,18.2,31.5,17.5],numerology:[73.5,21.8,22.5,12.8],qiazhi:[71.5,68.3,27,28.8],more:[41,23,25.5,32]}};
+/* ===== 場景設定結束 ===== */
+/* 每樣東西的介紹（位置在上面的 SCENE.box） */
+var SPOTS=[
+  {id:'tarot',name:'塔羅小舖',href:'tarot.html',d:'78 張牌親手抽，看心情、關係和兩個選項',
+   say:'桌上這三張是塔羅牌。想看清楚自己的心情、跟某個人的關係，或在兩個選項之間猶豫，就來這裡抽。',tag:'最多人玩'},
+  {id:'iching',name:'易經小舖',href:'iching.html',d:'擲銅錢或用名字起卦，問時機和方向',
+   say:'八卦盤和三枚銅錢是易經用的。想知道時機對不對、該進還是該退，擲銅錢或用名字起一卦。'},
+  {id:'lenormand',name:'雷諾曼小舖',href:'lenormand.html',d:'三張牌連成一句話，問最近會發生什麼',
+   say:'水晶球這邊是雷諾曼。抽三張牌連成一句話，最適合問「最近會發生什麼事」。'},
+  {id:'qian',name:'求籤小舖',href:'qian.html',d:'擲筊求六十甲子籤，或專問感情的月老籤',
+   say:'神龕上有籤筒和筊杯。先擲筊問過，再抽一支籤。六十甲子籤什麼都能問，感情的事可以求月老籤。'},
+  {id:'numerology',name:'生命靈數',href:'numerology.html',d:'輸入生日看你是幾號人，還能和朋友配對',
+   say:'牆上這九顆燈，就是你的生日九宮格。不用想問題，輸入生日就知道你是幾號人，還能跟朋友配對。'},
+  {id:'qiazhi',name:'掐指一算',href:'https://iammay22.github.io/pinch-of-fate/?utm_source=piggy-oracle',ext:true,d:'想著一件事，按住起課，看拇指停在六宮的哪一格',
+   say:'這隻木頭手是掐指一算用的。心裡想著一件小事，按住起課，看拇指停在六宮的哪一格。它在隔壁網頁，會開新分頁。'},
+  {id:'more',name:'更多測驗',soon:true,d:'準備中，過幾天再來看看',
+   say:'布簾後面還在整理，新玩法準備中。過幾天再來看看吧～'}
+];
+SPOTS.forEach(function(s){s.box=SCENE.box[s.id]});
+var $=function(id){return document.getElementById(id)};
+(function(){var st=$('stage'),k=SCENE.keeper,im=st.querySelector('.scene'),p=$('poke');st.style.setProperty('--ar',(SCENE.w/SCENE.h).toFixed(5));
+  im.width=SCENE.w;im.height=SCENE.h;p.style.cssText='left:'+k[0]+'%;top:'+k[1]+'%;width:'+k[2]+'%;height:'+k[3]+'%'})();
+var stage=$('stage'),hots=$('hots'),say=$('say'),acts=$('acts'),step=$('step'),spot=$('spot'),tagname=$('tagname');
 function dgT(p){try{window.dgTrack&&window.dgTrack(p)}catch(e){}}
-document.querySelectorAll('a.opt').forEach(function(a){a.addEventListener('click',function(){dgT('index/go/'+(a.getAttribute('data-t')||a.getAttribute('href').replace('.html','')))})});
-document.getElementById('pick').addEventListener('click',function(){
-  var p=['tarot.html','iching.html','lenormand.html','qian.html','numerology.html','https://iammay22.github.io/pinch-of-fate/'];
-  var a=new Uint32Array(1);crypto.getRandomValues(a);
-  document.getElementById('pickT').textContent='小豬想了一下……';
-  var to=p[a[0]%p.length];dgT('index/go/random');document.getElementById('pigimg').src='img/pig-think.webp';var bb=document.getElementById('bubble');bb.textContent='嗯……讓我想想……';bb.hidden=false;
-  setTimeout(function(){location.href=to},900);
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* 建立可點區域 */
+SPOTS.forEach(function(s,i){
+  var a=document.createElement(s.soon?'button':'a');a.className='hot opt';a.id='h-'+s.id;
+  if(s.soon)a.type='button';else{a.href=s.href;if(s.ext){a.target='_blank';a.rel='noopener'}}
+  a.setAttribute('aria-label',s.name+'：'+s.d);
+  a.style.cssText='left:'+s.box[0]+'%;top:'+s.box[1]+'%;width:'+s.box[2]+'%;height:'+s.box[3]+'%;--d:'+(-i*.4)+'s';
+  /* 第一下：店長介紹；同一樣再點一次才進去 */
+  a.addEventListener('click',function(e){if(touring)return e.preventDefault();if(cur!==s.id){e.preventDefault();pick(s.id)}else if(s.soon){}else{go(s)}});
+  hots.appendChild(a);
 });
+
+var cur=null,touring=false,ti=0;
+function byId(id){for(var i=0;i<SPOTS.length;i++)if(SPOTS[i].id===id)return SPOTS[i]}
+function showTag(s){
+  if(!s){tagname.hidden=true;return}
+  tagname.textContent=s.name+(s.tag?'・'+s.tag:'');tagname.style.left=(s.box[0]+s.box[2]/2)+'%';tagname.style.top=(s.box[1]-1.2)+'%';tagname.hidden=false;
+}
+function setActs(list){acts.innerHTML='';list.forEach(function(b){var el=document.createElement(b.href?'a':'button');el.className='btn '+(b.cls||'');el.textContent=b.t;
+  if(b.href){el.href=b.href;if(b.ext){el.target='_blank';el.rel='noopener'}}else el.type='button';if(b.id)el.id=b.id;if(b.fn)el.addEventListener('click',b.fn);acts.appendChild(el)})}
+function idle(){
+  cur=null;document.querySelectorAll('.hot.on').forEach(function(h){h.classList.remove('on')});showTag(null);step.textContent='';
+  say.textContent='今天想問什麼？點點看店裡的東西，我會跟你說怎麼玩。';
+  setActs([{t:'幫我選一個',cls:'main',id:'pick',fn:randomPick},{t:'看清單',fn:openList}]);
+}
+function pick(id,line){
+  var s=byId(id);cur=id;document.querySelectorAll('.hot.on').forEach(function(h){h.classList.remove('on')});$('h-'+id).classList.add('on');showTag(s);
+  say.textContent=line||s.say;step.textContent='';dgT('index/look/'+id);
+  if(s.soon)setActs([{t:'再逛逛',fn:idle}]);
+  else setActs([{t:s.ext?'走過去看看 ↗':'進去看看',cls:'main',href:s.href,ext:s.ext,fn:function(){dgT('index/go/'+s.id)}},{t:'再逛逛',cls:'ghost',fn:idle}]);
+}
+function go(s){dgT('index/go/'+s.id);if(s.ext)window.open(s.href,'_blank','noopener');else location.href=s.href}
+function randomPick(){
+  var p=SPOTS.filter(function(s){return!s.soon}),a=new Uint32Array(1);crypto.getRandomValues(a);var s=p[a[0]%p.length];
+  setKeeper('think');say.textContent='嗯……讓我想想……';setActs([]);dgT('index/go/random');
+  setTimeout(function(){setKeeper('wizard');pick(s.id,'就決定是你了，'+s.name+'！'+s.d+'。')},900);
+}
+
+/* 店長導覽：聚光燈一樣一樣照過去 */
+var ORDER=['tarot','iching','lenormand','qian','numerology','qiazhi','more'];
+function place(el,b,pad){el.style.left='calc('+b[0]+'% - '+pad+'px)';el.style.top='calc('+b[1]+'% - '+pad+'px)';el.style.width='calc('+b[2]+'% + '+pad*2+'px)';el.style.height='calc('+b[3]+'% + '+pad*2+'px)'}
+function tour(){touring=true;stage.classList.add('touring');ti=-1;dgT('index/tour/start');next()}
+function next(){
+  ti++;
+  if(ti===0){spot.hidden=false;place(spot,SCENE.keeper,4);showTag(null);
+    say.textContent='歡迎光臨！我是這間店的店長小豬。店裡每樣東西都能用來占卜，我帶你繞一圈。';step.textContent='';
+    setActs([{t:'好呀',cls:'main',fn:next},{t:'跳過',cls:'ghost',fn:endTour}]);return}
+  if(ti>ORDER.length){
+    endTour();say.textContent='就這些啦。之後想問什麼，點店裡的東西就好，不知道選哪個也可以叫我幫你選。';return}
+  var s=byId(ORDER[ti-1]);place(spot,s.box,6);showTag(s);say.textContent=s.say;step.textContent=ti+' / '+ORDER.length;
+  setActs([{t:ti===ORDER.length?'逛完了':'下一個',cls:'main',fn:next},{t:'跳過',cls:'ghost',fn:endTour}]);
+}
+function endTour(){touring=false;stage.classList.remove('touring');spot.hidden=true;store('shop-tour','1');if(ti<=ORDER.length)dgT('index/tour/skip');else dgT('index/tour/done');idle()}
+$('tourBtn').addEventListener('click',function(){if(!touring)tour()});
+
+/* 戳店長 */
 var PIGS=[['hug','先抱一下，再說說你的煩惱。'],['happy','今天也要開開心心的！'],['love','不管結果怎樣，我都站在你這邊。'],['great','你已經很棒了，真的。'],['what','在幹嘛？是不是又在想那件事？'],['miss','想你了，所以你來了。'],['kiss','親一個，壞運氣飛走。'],['cuddle','貼貼，煩惱分我一半。'],['crawl','匍匐前進也是前進喔。'],['hmph','哼！誰讓你不開心的？'],['tired','累了就休息，答案不會跑掉。'],['fierce','你兇我……好啦，我幫你算就是了。'],['cheer','加油！你比你想的還要厲害。'],['pat','乖～辛苦了，摸摸頭。'],['uh','ㄜ……這個問題有點難，換個問法試試？'],['no','不要再熬夜想這件事了啦。']];
-var last=-1,bt;
-document.getElementById('poke').addEventListener('click',function(){
-  var b=document.getElementById('bubble'),i;do{i=Math.floor(Math.random()*PIGS.length)}while(i===last);last=i;
-  document.getElementById('pigimg').src='img/pig-'+PIGS[i][0]+'.webp';
-  b.textContent=PIGS[i][1];b.hidden=false;this.classList.remove('jump');void this.offsetWidth;this.classList.add('jump');
-  clearTimeout(bt);bt=setTimeout(function(){b.hidden=true},4500);dgT('index/poke');
+var last=-1,kt;
+function setKeeper(n){$('keeperImg').src='img/keeper/pig-'+n+'.webp'}
+$('poke').addEventListener('click',function(){
+  if(touring)return;var i;do{i=Math.floor(Math.random()*PIGS.length)}while(i===last);last=i;
+  setKeeper(PIGS[i][0]);this.classList.remove('jump');void this.offsetWidth;this.classList.add('jump');
+  idle();say.textContent=PIGS[i][1];dgT('index/poke');clearTimeout(kt);kt=setTimeout(function(){setKeeper('wizard')},4500);
 });
+
+/* 清單模式 */
+function openList(){
+  var h='';SPOTS.forEach(function(s){h+=s.soon?'<div class="row dis"><span><b>'+s.name+'</b><span>'+s.d+'</span></span></div>'
+    :'<a class="row" href="'+s.href+'"'+(s.ext?' target="_blank" rel="noopener"':'')+' data-t="'+s.id+'"><span><b>'+s.name+(s.tag?'　<small style="color:#c2456b">'+s.tag+'</small>':'')+'</b><span>'+s.d+'</span></span>'+(s.ext?'↗':'›')+'</a>'});
+  $('rows').innerHTML=h;$('sheet').hidden=false;dgT('index/list');
+  $('rows').querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dgT('index/go/'+a.dataset.t)})});
+}
+$('listBtn').addEventListener('click',openList);
+$('sheetX').addEventListener('click',function(){$('sheet').hidden=true});
+$('sheet').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('sheet').hidden)$('sheet').hidden=true;else if(touring)endTour();else idle()}});
+
 function toast(m){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true},2000)}
-document.getElementById('shareSite').addEventListener('click',function(){
+$('shareSite').addEventListener('click',function(){
   var url=location.href.split('#')[0].split('?')[0];dgT('index/share');
   if(navigator.share){navigator.share({title:'問問小豬',text:'有煩惱？問問小豬',url:url}).catch(function(){});return}
   try{navigator.clipboard.writeText(url).then(function(){toast('已複製網址')},function(){toast(url)})}catch(e){toast(url)}
 });
+
+/* 第一次來自動導覽，之後只顯示招呼 */
+if(store('shop-tour'))idle();else tour();
 </script>
 
 </body></html>

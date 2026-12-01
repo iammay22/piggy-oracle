@@ -1,0 +1,193 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問問小豬｜場景標位置工具</title>
+<style>
+/* 換首頁場景圖用：讀入新圖 → 在圖上框出每樣東西 → 下載圖檔、複製設定貼回 index.html */
+:root{--bg:#231a35;--ink:#f6eee6;--soft:#c9bccf;--paper:#fff7ee;--pink:#f394b0;--gold:#f3c56b;--line:rgba(255,240,230,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"GenSenRounded","PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+h1{font-size:20px;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 14px;font-size:14px}
+.panel{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 8px;color:var(--gold)}
+ol.steps{margin:0;padding-left:20px;color:var(--soft);font-size:13.5px}
+button,.file{font:inherit;cursor:pointer;border:2px solid #3b2a26;border-radius:999px;padding:5px 14px;background:#fff;color:#3a2a2a;font-weight:700;font-size:14px;display:inline-block}
+button.main{background:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+.file input{display:none}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:26px 14px;text-align:center;color:var(--soft)}
+.drop.over{border-color:var(--gold);color:var(--ink)}
+/* 圖和框 */
+.board{position:relative;margin:0 auto;max-width:520px;touch-action:none;user-select:none;-webkit-user-select:none}
+.board img.bg{display:block;width:100%;height:auto;pointer-events:none}
+.box{position:absolute;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border-radius:6px}
+.box span{position:absolute;left:-2px;top:-22px;background:var(--c);color:#221;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px 6px 6px 0;white-space:nowrap}
+.box.sel{border-width:3px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px var(--c);z-index:5;cursor:move}
+.box .hd{display:none;position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--c);border:2px solid #221;cursor:nwse-resize}
+.box.sel .hd{display:block}
+.box.keeper{overflow:hidden}
+.box.keeper img{position:absolute;left:0;bottom:-12%;width:100%;height:auto;opacity:0;pointer-events:none}
+.preview .box{background:none;border-color:transparent;box-shadow:none}
+.preview .box span,.preview .box .hd{display:none}
+.preview .box.keeper img{opacity:1}
+/* 物品清單 */
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.items li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.items li i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.items li small{margin-left:auto;color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+.items li.sel{border-color:var(--c);background:rgba(255,255,255,.07)}
+.items li.empty small{color:var(--pink)}
+textarea{width:100%;min-height:150px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#120c1c;color:#f2e8ff;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.note{font-size:13px;color:var(--soft);margin:6px 0 0}
+.ok{color:#9fe3a8}.err{color:var(--pink)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+</style></head><body>
+<div class="wrap">
+  <section>
+    <h1>場景標位置工具</h1>
+    <p class="lead">換首頁場景圖時用：讀入新圖，把每樣東西框起來，再把設定貼回首頁。</p>
+    <div class="drop" id="drop">
+      <p>把新的場景圖拖進來，或</p>
+      <label class="file">選擇圖片<input type="file" id="file" accept="image/*"></label>
+      <p class="note">沒有選圖的話，會先載入網站上現在的場景圖。</p>
+    </div>
+    <div class="board" id="board" hidden><img class="bg" id="bg" alt="場景圖"></div>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>怎麼用</h2>
+      <ol class="steps">
+        <li>在右邊清單點一樣東西，再到圖上拖一個框。框可以拖著移動，右下角的圓點可以調大小。</li>
+        <li>「店長小豬」的框是小豬露出來的範圍，框的下緣要對齊桌緣，小豬才會像站在桌子後面。打開「預覽」可以看效果。</li>
+        <li>按「下載圖檔」存下 shop-scene.webp 和 shop-scene-sm.webp，放進網站的 img 資料夾，取代舊的。</li>
+        <li>按「複製設定」，貼到 index.html 和 _build/hub.html 裡「場景設定」那一段，整段取代。</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2>要框的東西</h2>
+      <ul class="items" id="items"></ul>
+      <div class="row"><label class="toggle"><input type="checkbox" id="pv">預覽（藏起框，顯示店長小豬）</label></div>
+    </div>
+
+    <div class="panel">
+      <h2>輸出</h2>
+      <textarea id="out" spellcheck="false" aria-label="場景設定"></textarea>
+      <div class="row">
+        <button class="main" id="copy" type="button">複製設定</button>
+        <button id="dl" type="button">下載圖檔</button>
+        <button id="load" type="button">讀入上面的設定</button>
+      </div>
+      <p class="note" id="msg">想接著改舊的設定：把 index.html 裡的「場景設定」整段貼進上面，按「讀入上面的設定」。</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+var SITE='https://iammay22.github.io/piggy-oracle/';
+var ITEMS=[
+  ['keeper','店長小豬','#f394b0'],['tarot','塔羅（桌上的牌）','#c7b2ff'],['iching','易經（八卦和銅錢）','#ffd27a'],
+  ['lenormand','雷諾曼（水晶球）','#ffb3c1'],['qian','求籤（神龕）','#ff7b6b'],['numerology','生命靈數（九宮格燈）','#8fd0ff'],
+  ['qiazhi','掐指一算（手掌模型）','#d9b26a'],['more','更多測驗（布簾小門）','#b8f0c0']
+];
+/* 預設值 = 網站現在的設定 */
+var S={w:1438,h:2576,keeper:[23,36,34,22.5],
+  box:{tarot:[48.5,60,38,8.5],iching:[4.5,62,37,11.5],lenormand:[72.5,40.5,26,18.5],qian:[3.5,18.2,31.5,17.5],numerology:[73.5,21.8,22.5,12.8],qiazhi:[71.5,68.3,27,28.8],more:[41,23,25.5,32]}};
+var $=function(id){return document.getElementById(id)};
+var board=$('board'),bg=$('bg'),sel='keeper',srcImg=null,fileName='';
+function get(id){return id==='keeper'?S.keeper:S.box[id]}
+function put(id,b){if(id==='keeper')S.keeper=b;else S.box[id]=b}
+function r1(n){return Math.round(n*10)/10}
+
+/* 清單 */
+function drawList(){
+  var h='';ITEMS.forEach(function(it){var b=get(it[0]);
+    h+='<li style="--c:'+it[2]+'" data-id="'+it[0]+'" class="'+(it[0]===sel?'sel ':'')+(b?'':'empty')+'"><i></i>'+it[1]+'<small>'+(b?b.join(', '):'還沒框')+'</small></li>'});
+  $('items').innerHTML=h;
+  $('items').querySelectorAll('li').forEach(function(li){li.addEventListener('click',function(){sel=li.dataset.id;render()})});
+}
+/* 圖上的框 */
+function drawBoxes(){
+  board.querySelectorAll('.box').forEach(function(x){x.remove()});
+  ITEMS.forEach(function(it){var b=get(it[0]);if(!b)return;
+    var d=document.createElement('div');d.className='box'+(it[0]===sel?' sel':'')+(it[0]==='keeper'?' keeper':'');d.dataset.id=it[0];d.style.setProperty('--c',it[2]);
+    d.style.cssText+=';left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%';
+    d.innerHTML=(it[0]==='keeper'?'<img src="'+SITE+'img/keeper/pig-wizard.webp" alt="">':'')+'<span>'+it[1].split('（')[0]+'</span><b class="hd"></b>';
+    board.appendChild(d)});
+}
+function output(){
+  var k=Object.keys(S.box).filter(function(x){return S.box[x]});
+  $('out').value='/* ===== 場景設定：換場景圖時，用 _build/場景標位置工具.html 產生這一段整段貼上 ===== */\nvar SCENE={w:'+S.w+',h:'+S.h+',\n  keeper:['+S.keeper.join(',')+'],\n  box:{'+k.map(function(x){return x+':['+S.box[x].join(',')+']'}).join(',')+'}};\n/* ===== 場景設定結束 ===== */';
+}
+function render(){drawList();drawBoxes();output()}
+
+/* 拖拉：在選到的框裡面＝移動，圓點＝調大小，其他地方＝重畫一個 */
+var drag=null;
+function pct(e){var r=board.getBoundingClientRect();return[Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100))]}
+board.addEventListener('pointerdown',function(e){
+  if($('pv').checked)return;
+  var p=pct(e),t=e.target,bx=t.closest('.box'),b=get(sel);
+  if(bx&&bx.dataset.id!==sel){sel=bx.dataset.id;render();b=get(sel);bx=board.querySelector('.box.sel');if(!t.classList.contains('hd')){drag={mode:'move',p0:p,b0:b.slice()};board.setPointerCapture(e.pointerId);return}}
+  if(t.classList.contains('hd')&&b)drag={mode:'size',p0:p,b0:b.slice()};
+  else if(bx&&b)drag={mode:'move',p0:p,b0:b.slice()};
+  else drag={mode:'new',p0:p,prev:b?b.slice():null};
+  board.setPointerCapture(e.pointerId);e.preventDefault();
+});
+board.addEventListener('pointermove',function(e){
+  if(!drag)return;var p=pct(e),b0=drag.b0,dx=p[0]-drag.p0[0],dy=p[1]-drag.p0[1],b;
+  if(drag.mode==='new')b=[Math.min(p[0],drag.p0[0]),Math.min(p[1],drag.p0[1]),Math.abs(dx),Math.abs(dy)];
+  else if(drag.mode==='move')b=[Math.min(100-b0[2],Math.max(0,b0[0]+dx)),Math.min(100-b0[3],Math.max(0,b0[1]+dy)),b0[2],b0[3]];
+  else b=[b0[0],b0[1],Math.max(2,Math.min(100-b0[0],b0[2]+dx)),Math.max(2,Math.min(100-b0[1],b0[3]+dy))];
+  put(sel,b.map(r1));drawBoxes();
+});
+function end(){if(!drag)return;var b=get(sel);if(drag.mode==='new'&&(!b||b[2]<1.5||b[3]<1.5))put(sel,drag.prev);drag=null;render()}
+board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
+$('pv').addEventListener('change',function(){board.classList.toggle('preview',this.checked)});
+
+/* 讀圖 */
+function useImage(url,name){
+  var im=new Image();im.onload=function(){srcImg=im;S.w=im.naturalWidth;S.h=im.naturalHeight;bg.src=url;board.hidden=false;fileName=name||'';
+    $('msg').innerHTML='圖片 '+S.w+' × '+S.h+'（比例 '+(S.w/S.h).toFixed(3)+'，9:16 是 0.563）'+(name?'':'，這是網站上現在的圖');render()};
+  im.onerror=function(){$('msg').innerHTML='<span class="err">圖片讀不進來，換一張試試。</span>'};
+  im.crossOrigin='anonymous';im.src=url;
+}
+function fromFile(f){if(!f||!/^image\//.test(f.type))return;useImage(URL.createObjectURL(f),f.name)}
+$('file').addEventListener('change',function(){fromFile(this.files[0])});
+var drop=$('drop');
+['dragenter','dragover'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+document.addEventListener('drop',function(e){fromFile(e.dataTransfer.files[0])});
+
+/* 讀入貼上的設定 */
+$('load').addEventListener('click',function(){
+  var t=$('out').value,m=t.match(/var\s+SCENE\s*=\s*(\{[\s\S]*?\})\s*;/);
+  try{var o=Function('return '+m[1])();if(!o.box||!o.keeper)throw 0;
+    S.keeper=o.keeper;S.box=o.box;if(!srcImg){S.w=o.w;S.h=o.h}
+    $('msg').innerHTML='<span class="ok">讀進來了。</span>'+(srcImg&&(o.w!==S.w||o.h!==S.h)?' 注意：這組設定原本是給 '+o.w+'×'+o.h+' 的圖。':'');render();
+  }catch(e){$('msg').innerHTML='<span class="err">讀不懂這段，要從「var SCENE=」貼到「};」為止。</span>'}
+});
+$('copy').addEventListener('click',function(){
+  var miss=ITEMS.filter(function(it){return!get(it[0])}).map(function(it){return it[1].split('（')[0]});
+  var t=$('out').value;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('msg').innerHTML='<span class="ok">已複製。</span>'+(miss.length?' 還沒框：'+miss.join('、'):'')},
+    function(){$('out').select();$('msg').innerHTML='沒辦法自動複製，已經幫你選起來了，按 Ctrl+C（手機長按）複製。'});
+});
+
+/* 下載圖檔：原尺寸一張、小一號（給背景模糊用）一張，都轉成 webp */
+function save(canvas,name,q){return new Promise(function(ok){canvas.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();ok(b.size)},'image/webp',q)})}
+$('dl').addEventListener('click',function(){
+  if(!srcImg){$('msg').innerHTML='<span class="err">先讀入一張圖。</span>';return}
+  var c=document.createElement('canvas');c.width=S.w;c.height=S.h;c.getContext('2d').drawImage(srcImg,0,0);
+  var s=document.createElement('canvas');s.width=Math.round(S.w/2);s.height=Math.round(S.h/2);s.getContext('2d').drawImage(srcImg,0,0,s.width,s.height);
+  try{save(c,'shop-scene.webp',.82).then(function(a){return save(s,'shop-scene-sm.webp',.8).then(function(b){
+    $('msg').innerHTML='<span class="ok">下載好了</span>：shop-scene.webp（'+Math.round(a/1024)+' KB）和 shop-scene-sm.webp（'+Math.round(b/1024)+' KB）。'})})}
+  catch(e){$('msg').innerHTML='<span class="err">這張圖不能轉檔，請改用「選擇圖片」從電腦讀入。</span>'}
+});
+
+useImage(SITE+'img/shop-scene.webp');
+render();
+</script>
+</body></html>
