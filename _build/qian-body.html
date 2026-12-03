@@ -287,7 +287,7 @@ function toss(){
     if(kind==='聖'){
       $('#jres').innerHTML=`<div class="q-res ok"><img class="q-pig" src="img/pig-great.webp" alt="小豬說好棒好棒" width="400" height="406">聖筊<small>${confirm?'就是這一支籤。':'可以求籤了。'}</small></div>`;
       $('#jbtns').innerHTML=confirm?`<button class="q-btn" id="next">看籤詩</button>`:`<button class="q-btn" id="next">去搖籤筒</button>`;
-      $('#next').onclick=()=>{if(confirm){dgT('qian/done/'+(S.k==='yl'?'月老':'')+S.n);dgT('qian/asked/'+(S.sit||S.topic));qianSave();go('result')}else go('draw')};
+      $('#next').onclick=()=>{if(confirm){dgT('qian/done/'+(S.k==='yl'?'月老':'')+S.n);dgT('qian/asked/'+(S.sit||S.topic));qianSave();go('result');dgDonateTip('qian')}else go('draw')};
     }else{
       S.miss++;
       const msg=kind==='笑'?'笑筊：兩面都是平的。神明笑了，可能是問題還不夠清楚。':'陰筊：兩面都是凸的。代表現在不太適合，或答案是否定的。';

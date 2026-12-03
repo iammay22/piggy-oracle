@@ -46,6 +46,15 @@ NAVCSS = '''<style>
 .dg-foot a{color:var(--dg-ink);text-decoration:none;font-weight:700}
 .dg-foot a:hover{color:var(--dg-acc)}
 .dg-foot .by{font-size:12.5px;letter-spacing:.08em}
+.dg-foot .by a{color:inherit;text-decoration:underline;font-weight:700}
+.dg-donate{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:35;width:calc(100% - 32px);max-width:360px;
+  display:flex;align-items:center;gap:10px;background:var(--dg-surface);color:var(--dg-ink);border:1px solid var(--dg-line);border-radius:18px;
+  box-shadow:0 14px 34px -14px var(--dg-shadow);padding:12px 14px;font-family:var(--round);animation:dgDonateIn .25s ease}
+.dg-donate p{margin:0;flex:1;font-size:13.5px;line-height:1.5}
+.dg-donate .dg-b{padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.dg-donate button{flex:none;border:0;background:none;color:var(--dg-soft);font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
+.dg-donate button:focus-visible{outline:2px solid var(--dg-acc);outline-offset:2px;border-radius:6px}
+@keyframes dgDonateIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .dg-h{font-family:var(--round);font-size:17px;font-weight:700;margin:22px 0 8px;color:var(--dg-ink)}
 .dg-sub{font-size:13px;color:var(--dg-soft);margin:-4px 0 8px}
 .dg-acts{margin:0 0 12px;padding-left:1.3em;display:grid;gap:6px}
@@ -187,12 +196,27 @@ function dgShare(url,title,anchor){
   try{navigator.clipboard.writeText(url).then(()=>dgToast('已複製連結，貼給朋友吧'),fb)}catch(e){fb()}
 }
 function dgSharedBanner(el,again){el.insertAdjacentHTML('afterbegin',`<div class="dg-shared"><span>這是朋友分享給你的結果</span><a href="${again}">換我抽一次 →</a></div>`)}
+function dgDonateTip(page){
+  try{
+    if(window._dgDonateShown)return;
+    const last=+localStorage.getItem('dg-donate-tip')||0;
+    if(Date.now()-last<7*24*60*60*1000)return;
+    window._dgDonateShown=true;
+    dgT(page+'/donate-show');
+    const el=document.createElement('div');
+    el.className='dg-donate';
+    el.innerHTML='<p>喜歡問問小豬的話，可以請小豬喝杯飲料。</p><a class="dg-b" href="https://portaly.cc/may22/support" target="_blank" rel="noopener">贊助小豬</a><button type="button" aria-label="關閉">×</button>';
+    el.querySelector('a').addEventListener('click',()=>{dgT(page+'/donate-click/tip');localStorage.setItem('dg-donate-tip',Date.now())});
+    el.querySelector('button').addEventListener('click',()=>{localStorage.setItem('dg-donate-tip',Date.now());el.remove()});
+    document.body.appendChild(el);
+  }catch(e){}
+}
 '''
 
 TAROT_JS = r'''
 function shareURL(r){const u=new URLSearchParams();u.set('s',r.spread);u.set('t',r.topic);u.set('c',r.cards.map(c=>c.id+(c.rev?'r':'')).join('.'));if(r.q)u.set('q',r.q);if(r.A)u.set('a',r.A);if(r.B)u.set('b',r.B);return dgBase()+'?'+u.toString()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act="share"]');if(!el||!S.reading)return;dgShare(shareURL(S.reading),'我抽到的塔羅牌｜問問小豬',el)});
-const _startReading=startReading;startReading=function(){_startReading();const r=S.reading;dgT('tarot/done/'+r.spread);dgT('tarot/topic/'+r.topic);r.cards.forEach(c=>dgT('tarot/card/'+BYID[c.id].name+(c.rev?'-逆位':'')))};
+const _startReading=startReading;startReading=function(){_startReading();const r=S.reading;dgT('tarot/done/'+r.spread);dgT('tarot/topic/'+r.topic);r.cards.forEach(c=>dgT('tarot/card/'+BYID[c.id].name+(c.rev?'-逆位':'')));dgDonateTip('tarot')};
 const _renderReading=renderReading;renderReading=function(){_renderReading();if(S.reading&&S.reading.shared)dgSharedBanner(V,dgBase())};
 (function(){
   const P=new URLSearchParams(location.search),c=P.get('c'),sp=P.get('s');
@@ -207,7 +231,7 @@ const _renderReading=renderReading;renderReading=function(){_renderReading();if(
 ICHING_JS = r'''
 function shareURL(r){const u=new URLSearchParams();u.set('v',r.vals.join(''));u.set('m',r.method);if(r.detail)u.set('d',r.detail);if(r.q)u.set('q',r.q);return dgBase()+'?'+u.toString()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act="share"]');if(!el||!S.res)return;dgShare(shareURL(S.res),'我起到的卦｜問問小豬',el)});
-const _cast=cast;cast=function(vals,m,d){_cast(vals,m,d);const b=hexOf(vals);dgT('iching/done/'+m);dgT('iching/hex/'+b.full)};
+const _cast=cast;cast=function(vals,m,d){_cast(vals,m,d);const b=hexOf(vals);dgT('iching/done/'+m);dgT('iching/hex/'+b.full);dgDonateTip('iching')};
 const _renderResult=renderResult;renderResult=function(){_renderResult();if(S.res&&S.res.shared)dgSharedBanner(V,dgBase())};
 (function(){
   const P=new URLSearchParams(location.search),v=P.get('v');
@@ -221,7 +245,7 @@ let dgShared=false;
 function shareURL(){const u=new URLSearchParams();u.set('l',picked.map(c=>c.n).join('.'));const q=$("question").value.trim();if(q)u.set('q',q);if(dgTopic!=='general')u.set('t',dgTopic);return dgBase()+'?'+u.toString()}
 document.addEventListener('click',e=>{const el=e.target.closest('#shareBtn');if(!el)return;dgShare(shareURL(),'我抽到的雷諾曼｜問問小豬',el)});
 const _showReading=showReading;showReading=function(){_showReading();if(picked.length<mode)return;
-  if(dgShared){dgShared=false;dgSharedBanner($("reading"),dgBase())}else if(!dgOpening){lenoSave();dgT('lenormand/done/'+mode);dgT('lenormand/asked/'+dgTopic);picked.forEach(c=>dgT('lenormand/card/'+c.name))}};
+  if(dgShared){dgShared=false;dgSharedBanner($("reading"),dgBase())}else if(!dgOpening){lenoSave();dgT('lenormand/done/'+mode);dgT('lenormand/asked/'+dgTopic);picked.forEach(c=>dgT('lenormand/card/'+c.name));dgDonateTip('lenormand')}};
 (function(){
   const P=new URLSearchParams(location.search),l=P.get('l');
   if(l){const ns=l.split('.').map(Number);
@@ -258,7 +282,7 @@ STATS_JS = '''/* 問問小豬 — anonymous counts sent to your Google Sheet. Le
 })();
 ''' % GC
 
-FOOT = '<footer class="dg-foot"><p>結果參考就好，決定權在你手上。</p><nav aria-label="其他占卜"><a href="index.html">首頁</a><a href="tarot.html">塔羅</a><a href="iching.html">易經</a><a href="lenormand.html">雷諾曼</a><a href="qian.html">求籤</a><a href="numerology.html">生命靈數</a></nav><p class="by">by may22</p></footer>'
+FOOT = '<footer class="dg-foot"><p>結果參考就好，決定權在你手上。</p><nav aria-label="其他占卜"><a href="index.html">首頁</a><a href="tarot.html">塔羅</a><a href="iching.html">易經</a><a href="lenormand.html">雷諾曼</a><a href="qian.html">求籤</a><a href="numerology.html">生命靈數</a></nav><p class="by">by may22 · <a href="https://portaly.cc/may22/support" target="_blank" rel="noopener" onclick="dgT((location.pathname.split(\'/\').pop()||\'index\').replace(\'.html\',\'\')+\'/donate-click/footer\')">贊助小豬</a></p></footer>'
 
 def room(tok, extra=''):
     return '<style>\n/* room look */\n:root:root:root:root{' + tok + '}\n' + extra + '\n</style>'

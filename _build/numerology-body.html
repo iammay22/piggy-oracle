@@ -402,6 +402,21 @@ function gridCard(){const r=solo,g=gridData(r.ymd);
 
 /* ---------- 畫面 ---------- */
 const dgT=p=>{try{window.dgTrack&&window.dgTrack(p)}catch(e){}};
+function dgDonateTip(page){
+  try{
+    if(window._dgDonateShown)return;
+    const last=+localStorage.getItem('dg-donate-tip')||0;
+    if(Date.now()-last<7*24*60*60*1000)return;
+    window._dgDonateShown=true;
+    dgT(page+'/donate-show');
+    const el=document.createElement('div');
+    el.className='dg-donate';
+    el.innerHTML='<p>喜歡問問小豬的話，可以請小豬喝杯飲料。</p><a class="dg-b" href="https://portaly.cc/may22/support" target="_blank" rel="noopener">贊助小豬</a><button type="button" aria-label="關閉">×</button>';
+    el.querySelector('a').addEventListener('click',()=>{dgT(page+'/donate-click/tip');localStorage.setItem('dg-donate-tip',Date.now())});
+    el.querySelector('button').addEventListener('click',()=>{localStorage.setItem('dg-donate-tip',Date.now());el.remove()});
+    document.body.appendChild(el);
+  }catch(e){}
+}
 const pigHTML=(n,size)=>`<div class="pig pop" style="${size?'--s:'+size:''}"><img src="img/pig-number.webp" alt="" width="400" height="398"><span class="num" aria-hidden="true">${n}</span></div>`;
 let topic='general',solo=null,pair=null,shared=false;
 const TOPICS=[['general','整體'],['love','感情'],['work','工作'],['money','財運']];
@@ -468,13 +483,13 @@ function renderPair(){
 
 async function runSolo(ymd,instant){
   solo={ymd,...lifeNumber(ymd)};
-  if(!instant){say('1、2、3……小豬在數手指（只有四隻）');$('soloOut').hidden=true;await wait(reduce?0:900);dgT('numerology/done/'+solo.n+'號')}
+  if(!instant){say('1、2、3……小豬在數手指（只有四隻）');$('soloOut').hidden=true;await wait(reduce?0:900);dgT('numerology/done/'+solo.n+'號');dgDonateTip('numerology')}
   say(N[solo.n].pig);renderSolo();$('soloOut').hidden=false;
   if(!instant)$('soloOut').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 async function runPair(a,b,na,nb,instant){
   pair={a:{ymd:a,...lifeNumber(a)},b:{ymd:b,...lifeNumber(b)},na,nb};
-  if(!instant){say('小豬正在幫你們牽線……');$('pairOut').hidden=true;await wait(reduce?0:1000);dgT('numerology/done/配對'+pair.a.n+'×'+pair.b.n+'號')}
+  if(!instant){say('小豬正在幫你們牽線……');$('pairOut').hidden=true;await wait(reduce?0:1000);dgT('numerology/done/配對'+pair.a.n+'×'+pair.b.n+'號');dgDonateTip('numerology')}
   say(`${pair.a.n} 號配 ${pair.b.n} 號，是「${rel(pair.a.n,pair.b.n,ptopic).t}」耶！`);
   renderPair();$('pairOut').hidden=false;
   if(!instant)$('pairOut').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});

@@ -47,6 +47,15 @@
 .dg-foot a{color:var(--dg-ink);text-decoration:none;font-weight:700}
 .dg-foot a:hover{color:var(--dg-acc)}
 .dg-foot .by{font-size:12.5px;letter-spacing:.08em}
+.dg-foot .by a{color:inherit;text-decoration:underline;font-weight:700}
+.dg-donate{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);z-index:35;width:calc(100% - 32px);max-width:360px;
+  display:flex;align-items:center;gap:10px;background:var(--dg-surface);color:var(--dg-ink);border:1px solid var(--dg-line);border-radius:18px;
+  box-shadow:0 14px 34px -14px var(--dg-shadow);padding:12px 14px;font-family:var(--round);animation:dgDonateIn .25s ease}
+.dg-donate p{margin:0;flex:1;font-size:13.5px;line-height:1.5}
+.dg-donate .dg-b{padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.dg-donate button{flex:none;border:0;background:none;color:var(--dg-soft);font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
+.dg-donate button:focus-visible{outline:2px solid var(--dg-acc);outline-offset:2px;border-radius:6px}
+@keyframes dgDonateIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .dg-h{font-family:var(--round);font-size:17px;font-weight:700;margin:22px 0 8px;color:var(--dg-ink)}
 .dg-sub{font-size:13px;color:var(--dg-soft);margin:-4px 0 8px}
 .dg-acts{margin:0 0 12px;padding-left:1.3em;display:grid;gap:6px}
@@ -425,7 +434,7 @@ function toss(){
     if(kind==='聖'){
       $('#jres').innerHTML=`<div class="q-res ok"><img class="q-pig" src="img/pig-great.webp" alt="小豬說好棒好棒" width="400" height="406">聖筊<small>${confirm?'就是這一支籤。':'可以求籤了。'}</small></div>`;
       $('#jbtns').innerHTML=confirm?`<button class="q-btn" id="next">看籤詩</button>`:`<button class="q-btn" id="next">去搖籤筒</button>`;
-      $('#next').onclick=()=>{if(confirm){dgT('qian/done/'+(S.k==='yl'?'月老':'')+S.n);dgT('qian/asked/'+(S.sit||S.topic));qianSave();go('result')}else go('draw')};
+      $('#next').onclick=()=>{if(confirm){dgT('qian/done/'+(S.k==='yl'?'月老':'')+S.n);dgT('qian/asked/'+(S.sit||S.topic));qianSave();go('result');dgDonateTip('qian')}else go('draw')};
     }else{
       S.miss++;
       const msg=kind==='笑'?'笑筊：兩面都是平的。神明笑了，可能是問題還不夠清楚。':'陰筊：兩面都是凸的。代表現在不太適合，或答案是否定的。';
@@ -506,6 +515,21 @@ function dgShare(url,title,anchor){
   try{navigator.clipboard.writeText(url).then(()=>dgToast('已複製連結，貼給朋友吧'),fb)}catch(e){fb()}
 }
 function dgSharedBanner(el,again){el.insertAdjacentHTML('afterbegin',`<div class="dg-shared"><span>這是朋友分享給你的結果</span><a href="${again}">換我抽一次 →</a></div>`)}
+function dgDonateTip(page){
+  try{
+    if(window._dgDonateShown)return;
+    const last=+localStorage.getItem('dg-donate-tip')||0;
+    if(Date.now()-last<7*24*60*60*1000)return;
+    window._dgDonateShown=true;
+    dgT(page+'/donate-show');
+    const el=document.createElement('div');
+    el.className='dg-donate';
+    el.innerHTML='<p>喜歡問問小豬的話，可以請小豬喝杯飲料。</p><a class="dg-b" href="https://portaly.cc/may22/support" target="_blank" rel="noopener">贊助小豬</a><button type="button" aria-label="關閉">×</button>';
+    el.querySelector('a').addEventListener('click',()=>{dgT(page+'/donate-click/tip');localStorage.setItem('dg-donate-tip',Date.now())});
+    el.querySelector('button').addEventListener('click',()=>{localStorage.setItem('dg-donate-tip',Date.now());el.remove()});
+    document.body.appendChild(el);
+  }catch(e){}
+}
 
 /* ---- 問問小豬: shareable result image card ---- */
 const DG_SITE='iammay22.github.io/piggy-oracle';
@@ -814,5 +838,5 @@ function ylCardSpec(){const r=YBN[S.n],m=mineLine(),lines=r[2].split('|');
 })();
 </script>
 
-<footer class="dg-foot"><p>結果參考就好，決定權在你手上。</p><nav aria-label="其他占卜"><a href="index.html">首頁</a><a href="tarot.html">塔羅</a><a href="iching.html">易經</a><a href="lenormand.html">雷諾曼</a><a href="qian.html">求籤</a><a href="numerology.html">生命靈數</a></nav><p class="by">by may22</p></footer>
+<footer class="dg-foot"><p>結果參考就好，決定權在你手上。</p><nav aria-label="其他占卜"><a href="index.html">首頁</a><a href="tarot.html">塔羅</a><a href="iching.html">易經</a><a href="lenormand.html">雷諾曼</a><a href="qian.html">求籤</a><a href="numerology.html">生命靈數</a></nav><p class="by">by may22 · <a href="https://portaly.cc/may22/support" target="_blank" rel="noopener" onclick="dgT((location.pathname.split('/').pop()||'index').replace('.html','')+'/donate-click/footer')">贊助小豬</a></p></footer>
 </body></html>

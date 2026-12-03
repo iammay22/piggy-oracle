@@ -47,6 +47,8 @@ const EVENTS = [
   ['look', '首頁看了物品'],
   ['tour', '店長導覽'],
   ['list', '開清單'],
+  ['donate-show', '看到贊助提示'],
+  ['donate-click', '點贊助連結'],
 ];
 
 // 內容欄的英文代號換成中文
@@ -57,6 +59,7 @@ const DETAILS = {
   friend: '友情', family: '家人',
   tarot: '塔羅', iching: '易經', lenormand: '雷諾曼', qian: '求籤', random: '讓小豬選', numerology: '生命靈數',
   qiazhi: '掐指一算', more: '更多測驗', start: '開始', done: '看完', skip: '跳過',
+  tip: '提示卡', footer: '頁尾',
 };
 
 function zhName(list, key) {
